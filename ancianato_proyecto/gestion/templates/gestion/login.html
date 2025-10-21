@@ -1,0 +1,25 @@
+{% extends 'gestion/base.html' %}
+
+{% block content %}
+<div class="container" style="max-width: 400px; margin: 40px auto; background: #e0d5b1; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center; color: #000080;">Iniciar Sesión</h2>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div style="margin-bottom: 15px;">
+            <label for="{{ form.username.id_for_label }}" style="font-weight: bold;">Usuario</label><br>
+            {{ form.username }}
+            {{ form.username.errors }}
+        </div>
+        <div style="margin-bottom: 15px;">
+            <label for="{{ form.password.id_for_label }}" style="font-weight: bold;">Contraseña</label><br>
+            {{ form.password }}
+            {{ form.password.errors }}
+        </div>
+        <button type="submit" style="background-color: #0000FF; color: white; padding: 10px; width: 100%; border: none; border-radius: 5px; font-size: 16px; cursor: pointer;">Entrar</button>
+    </form>
+    <p style="margin-top: 15px; text-align: center;">
+        ¿No tienes cuenta? <a href="{% url 'registro' %}" style="color: #0000FF; text-decoration: none;">Regístrate aquí</a>
+    </p>
+</div>
+{% endblock %}

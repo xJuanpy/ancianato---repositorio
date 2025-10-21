@@ -1,0 +1,10 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<h2>Eliminar paciente</h2>
+<p>¿Está seguro que desea eliminar al paciente "{{ paciente.nombre }}"?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirmar eliminación</button>
+    <a href="{% url 'pacientes' %}">Cancelar</a>
+</form>
+{% endblock %}

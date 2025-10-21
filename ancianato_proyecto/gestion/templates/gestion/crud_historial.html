@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Historial Médico</h2>
+<a href="{% url 'historial_crear' %}">Agregar Nuevo Historial</a>
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>Paciente</th>
+        <th>Médico</th>
+        <th>Descripción</th>
+        <th>Fecha Inicio</th>
+        <th>Fecha Fin</th>
+        <th>Acciones</th>
+    </tr>
+    {% for historial in historiales %}
+    <tr>
+        <td>{{ historial.paciente.nombre }}</td>
+        <td>{{ historial.medico.nombre if historial.medico }}</td>
+        <td>{{ historial.tratamiento|default:historial.descripcion }}</td>
+        <td>{{ historial.fecha_inicio }}</td>
+        <td>{{ historial.fecha_fin|default:"-" }}</td>
+        <td>
+            <a href="{% url 'historial_editar' historial.pk %}">Editar</a> |
+            <a href="{% url 'historial_eliminar' historial.pk %}">Eliminar</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">No hay registros de historial médico.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

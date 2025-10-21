@@ -1,0 +1,16 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<h2>Familiares</h2>
+<a href="{% url 'familiar_crear' %}">+ Nuevo familiar</a>
+<ul>
+    {% for familiar in familiares %}
+        <li>
+            {{ familiar.nombre }} - {{ familiar.parentesco }} - Tel: {{ familiar.telefono }}
+            [<a href="{% url 'familiar_editar' familiar.pk %}">Editar</a>]
+            [<a href="{% url 'familiar_eliminar' familiar.pk %}">Eliminar</a>]
+        </li>
+    {% empty %}
+        <li>No hay familiares registrados.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

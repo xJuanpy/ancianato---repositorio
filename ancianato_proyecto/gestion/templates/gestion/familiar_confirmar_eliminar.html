@@ -1,0 +1,10 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<h2>Eliminar familiar</h2>
+<p>¿Está seguro que desea eliminar a "{{ familiar.nombre }}"?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirmar eliminación</button>
+    <a href="{% url 'familiares' %}">Cancelar</a>
+</form>
+{% endblock %}
